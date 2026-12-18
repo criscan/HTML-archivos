@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIMMa | Reporte de criticidad técnica</title>
+<style>
+:root{--navy:#17364b;--ink:#1f3341;--muted:#647783;--line:#dbe4e9;--bg:#f3f6f8;--blue:#1878a5;--red:#bd443d;--orange:#af6a20;--green:#287868}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}aside{position:fixed;inset:0 auto 0 0;background:var(--navy);color:#e7f0f4;width:246px;padding:27px 20px;overflow:auto}aside strong{font-size:29px;letter-spacing:-1px}aside small{display:block;color:#c1d3df;line-height:1.45;margin:5px 0 30px}aside a{display:block;color:#e0edf4;text-decoration:none;padding:9px 10px;margin:3px 0;border-radius:6px;font-size:14px}aside a:hover,aside a:focus{background:#28516a;color:white}aside .foot{margin-top:24px;border-top:1px solid #507083;padding-top:15px;color:#c1d3df;font-size:12px}main{margin-left:246px;padding:32px 36px 50px;max-width:1500px}h1,h2,h3{line-height:1.22;margin:0;color:var(--navy)}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1px}h2{font-size:24px;letter-spacing:-.4px}h3{font-size:16px;margin:0 0 7px}.kicker{font-size:12px;color:#466d83;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:8px}.sub{color:var(--muted);margin:8px 0 0}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}.buttons{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit;font-size:13px;border:1px solid #b8cbd5;padding:9px 12px;border-radius:6px;background:white;color:var(--navy);cursor:pointer}button:hover{background:#e7eff4}button.primary{background:var(--navy);color:white;border-color:var(--navy)}.notice{background:#fff7e7;border-left:4px solid #c58d29;padding:12px 15px;border-radius:5px;margin:22px 0 18px;font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.card{padding:18px;background:white;border:1px solid var(--line);border-radius:10px}.stat{font-size:30px;font-weight:740;letter-spacing:-1px;color:var(--navy);margin:4px 0}.stat-label{color:var(--muted);font-size:12px}.section{background:white;border:1px solid var(--line);border-radius:10px;padding:24px;margin:18px 0}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.tag{white-space:nowrap;font-size:12px;font-weight:650;padding:5px 10px;border-radius:5px;display:inline-block}.alta{color:#a33b35;background:#fcebe7}.critica{color:#8c2927;background:#f8dedb}.moderada{color:#885713;background:#fff1d5}.baja{color:#206b5a;background:#e4f5ee}.chartbox{border:1px solid var(--line);border-radius:8px;padding:12px;margin:15px 0;background:#fff;position:relative}.chart-title{font-size:13px;font-weight:650;margin-bottom:4px}.chart{width:100%;height:320px;display:block;touch-action:pan-y}.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:#506673;margin:9px 4px 2px}.legend span::before{content:"";display:inline-block;width:12px;height:3px;background:var(--c);vertical-align:middle;margin-right:6px}.hover{position:absolute;display:none;pointer-events:none;background:#203846;color:white;padding:7px 10px;border-radius:5px;font-size:12px;z-index:2;white-space:pre-line;box-shadow:0 3px 10px #0002;max-width:220px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}th{background:#edf3f7;color:#34566a;font-weight:650;text-align:left}td,th{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}.finding{border-left:3px solid var(--red);background:#fbf7f6;padding:12px 15px;margin:15px 0 10px;border-radius:4px}.finding strong{color:#963d36}.action{background:#eef5f7;padding:12px 15px;border-radius:6px;margin-top:10px}.muted{color:var(--muted);font-size:12px}.control{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}a{color:#176b92}.summary{font-size:15px;margin:0 0 14px}.checklist{padding-left:20px}.checklist li{margin:7px 0}.scoreNote{font-size:12px;color:var(--muted);margin-top:10px}footer{color:var(--muted);font-size:12px;margin-top:26px}code{background:#edf2f6;padding:2px 4px;border-radius:4px}details{margin-top:14px}summary{cursor:pointer;color:var(--navy);font-weight:650}textarea{font:12px/1.5 monospace;width:100%;min-height:230px;border:1px solid var(--line);border-radius:6px;padding:10px}#status{font-size:13px;color:var(--green);margin:7px 0}
+@media(max-width:980px){aside{position:static;width:100%;padding:16px 22px}aside small,aside .foot{display:none}aside nav{display:flex;overflow:auto;gap:4px}aside a{white-space:nowrap}main{margin:0;padding:22px}.two{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:14px}.section{padding:15px}.cards{grid-template-columns:1fr}.chart{height:275px}.section-head{flex-direction:column}}
+@media print{aside,.buttons,.control,details,.hover{display:none!important}main{margin:0;padding:0;max-width:none}body{background:white;font-size:11px}.section,.card{border:1px solid #bbb;box-shadow:none;break-inside:avoid}.chart{height:245px}.two{display:block}.chartbox{break-inside:avoid}a{color:inherit}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.notice{margin:9px 0}.section{margin:12px 0;padding:14px}}
+</style>
+</head>
+<body>
+<aside><strong>SIMMa</strong><small>Revisión científica · Evaluación de stock</small><nav><a href="#resumen">Resumen y criticidad</a><a href="#indices">Ajuste a índices</a><a href="#residuales">Residuales</a><a href="#tallas">Composición de tallas</a><a href="#retro">Análisis retrospectivo</a><a href="#perfil">Perfil de R₀</a><a href="#acciones">Plan de revisión</a><a href="#metodo">Método y datos</a></nav><div class="foot">Ejemplo demostrativo<br>Datos sintéticos · Sin conexión</div></aside>
+<main>
+<div class="top"><div><div class="kicker">Informe de revisión técnica</div><h1>Criticidad de la evaluación de stock</h1><p class="sub">Modelo integrado estructurado por edades · Caso hipotético · período 2010–2025</p></div><div class="buttons"><button onclick="window.print()">Imprimir / PDF</button><button class="primary" id="export">Exportar datos JSON</button></div></div>
+<div class="notice"><strong>Documento ilustrativo.</strong> Todos los datos y resultados son sintéticos, construidos para mostrar fallas plausibles. No representan una evaluación real ni constituyen una recomendación de cuota.</div>
+<section class="section" id="resumen"><div class="section-head"><h2>Resumen ejecutivo</h2><span class="tag critica">Revisión mayor requerida</span></div>
+<p class="summary">La evaluación hipotética presenta señales concurrentes de <strong>inadecuación del modelo a los datos, inconsistencia temporal y conflicto entre fuentes de información</strong>. En particular, la estructura residual de los índices, el sesgo hacia ejemplares grandes, el patrón retrospectivo de biomasa y las preferencias divergentes por R₀ comprometen la confianza en la escala y trayectoria poblacional. No sería prudente usar el modelo como base única de asesoría sin resolver o caracterizar estas limitaciones.</p>
+<div class="cards"><div class="card"><div class="stat-label">Diagnósticos críticos propuestos</div><div class="stat">2 / 5</div><div class="muted">Retrospectiva y perfil R₀</div></div><div class="card"><div class="stat-label">ρ de Mohn · SSB</div><div class="stat" id="rhoCard">—</div><div class="muted">5 truncamientos anuales</div></div><div class="card"><div class="stat-label">Sesgo en tallas ≥ 40 cm</div><div class="stat" id="tailCard">—</div><div class="muted">Predicho − observado, promedio (pp)</div></div></div>
+<div class="scroll"><table><thead><tr><th>Aspecto evaluado</th><th>Evidencia del ejemplo</th><th>Implicancia potencial</th><th>Criticidad</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p class="scoreNote">Clasificación cualitativa ilustrativa, no normativa: alta = compromete un componente relevante; crítica = puede afectar estimaciones centrales o decisiones de manejo. No se suman puntuaciones ni se asume independencia entre diagnósticos.</p></section>
+<section class="section" id="indices"><div class="section-head"><h2>Ajuste a índices de abundancia</h2><span class="tag alta">Alta</span></div><p>Contraste entre observaciones y predicciones del modelo. Seleccione la fuente para inspeccionar sus discrepancias.</p>
+<div class="control"><label for="idx">Fuente de información</label><select id="idx"></select></div>
+<div class="chartbox"><div class="chart-title">Índice observado y predicho (unidades relativas)</div><canvas id="indexChart" class="chart" aria-label="Ajuste observado y predicho"></canvas><div class="hover"></div><div class="legend"><span style="--c:#1878a5">Observado (± intervalo de observación 95%)</span><span style="--c:#bd443d">Predicción</span></div></div>
+<div class="scroll"><table><thead><tr><th>Índice</th><th>σ log asumida</th><th>RMSE log</th><th>Media residual est.</th><th>Fuera ±1,96</th></tr></thead><tbody id="indexTable"></tbody></table></div>
+<div class="finding"><strong>Hallazgo:</strong> las predicciones suavizan o no reproducen cambios observados en las series. El desajuste puede inducir inferencias erróneas sobre la trayectoria de biomasa.</div><div class="action"><strong>Revisión:</strong> analizar representatividad, estandarización, cambios temporales de capturabilidad, disponibilidad y CV de observación; comparar sensibilidades sin ajustar pesos solo para ocultar falta de ajuste.</div></section>
+<section class="section" id="residuales"><div class="section-head"><h2>Patrones sistemáticos en residuales</h2><span class="tag alta">Alta</span></div><p>Residuo estandarizado en escala logarítmica: [ln(I observado) − ln(I predicho)] / σ log. Valor positivo indica subestimación del modelo.</p>
+<div class="chartbox"><div class="chart-title" id="resTitle">Residuos estandarizados por año</div><canvas id="resChart" class="chart" aria-label="Residuales por año"></canvas><div class="hover"></div><div class="legend"><span style="--c:#1878a5">Residuo</span><span style="--c:#bd443d">Tendencia lineal descriptiva</span><span style="--c:#a3a9ad">Referencias ±1,96 y 0</span></div></div>
+<div class="scroll"><table><thead><tr><th>Serie</th><th>Pendiente (res./año)</th><th>Correlación lag 1</th><th>Rachas de signo</th><th>N años</th></tr></thead><tbody id="resTable"></tbody></table></div>
+<div class="finding"><strong>Hallazgo:</strong> persistencia de residuos consecutivos del mismo signo e inversión de signo en el tiempo. Un buen ajuste global puede coexistir con falta de ajuste sistemática.</div><div class="action"><strong>Revisión:</strong> contrastar con cambios de flota, distribución espacial y dinámica poblacional. Evaluar rachas y autocorrelación, considerando dependencia temporal y la estimación de parámetros.</div></section>
+<section class="section" id="tallas"><div class="section-head"><h2>Composición de tallas de las capturas</h2><span class="tag alta">Alta</span></div><p>Proporciones observadas y predichas por intervalo de longitud; se destaca la fracción de ejemplares ≥ 40 cm.</p>
+<div class="control"><label for="lengthYear">Año</label><select id="lengthYear"></select></div>
+<div class="chartbox"><div class="chart-title">Frecuencia relativa por talla (%)</div><canvas id="lengthChart" class="chart" aria-label="Frecuencias de tallas observadas y predichas"></canvas><div class="hover"></div><div class="legend"><span style="--c:#1878a5">Observado</span><span style="--c:#bd443d">Predicho</span></div></div>
+<div class="scroll"><table><thead><tr><th>Año</th><th>Media obs. (cm)</th><th>Media pred. (cm)</th><th>≥ 40 cm obs. (%)</th><th>≥ 40 cm pred. (%)</th><th>Sesgo (pp)</th></tr></thead><tbody id="lengthTable"></tbody></table></div>
+<div class="finding"><strong>Hallazgo:</strong> el modelo sobreestima la frecuencia relativa de ejemplares grandes. Esto puede ser consistente con una selectividad, crecimiento, mortalidad natural o estructura de edades inadecuadamente representados; no identifica por sí solo la causa.</div><div class="action"><strong>Revisión:</strong> contrastar selectividad doble normal/logística, bloques temporales, crecimiento, representatividad por flota y tamaño efectivo de muestra. Revisar residuos talla × año y ajustes desagregados.</div></section>
+<section class="section" id="retro"><div class="section-head"><h2>Inconsistencia retrospectiva</h2><span class="tag critica">Crítica</span></div><p>Trayectorias de biomasa desovante (SSB) del modelo completo y cinco truncamientos hipotéticos. Cada truncamiento representa un ajuste con menos años de datos.</p>
+<div class="chartbox"><div class="chart-title">SSB por año terminal (miles de toneladas)</div><canvas id="retroChart" class="chart" aria-label="Gráfico retrospectivo de biomasa"></canvas><div class="hover"></div><div class="legend" id="retroLegend"></div></div>
+<div class="scroll"><table><thead><tr><th>Truncamiento</th><th>Año terminal</th><th>SSB truncada (kt)</th><th>SSB completa (kt)</th><th>Diferencia relativa</th></tr></thead><tbody id="retroTable"></tbody></table></div>
+<div class="finding"><strong>Hallazgo:</strong> ρ de Mohn = <strong id="rhoText"></strong>. El signo positivo indica que los ajustes truncados tienden a estimar mayor SSB en sus respectivos años terminales que el ajuste completo. La relevancia deberá juzgarse frente a la incertidumbre y las características del stock; no existe aquí un umbral universal de rechazo.</div><div class="action"><strong>Revisión:</strong> investigar cambios temporales de q, selectividad, M y productividad; examinar retrospectivas de F y reclutamiento, intervalos de incertidumbre y sensibilidad de CBA. No corregir automáticamente con ρ sin evaluar consecuencias.</div></section>
+<section class="section" id="perfil"><div class="section-head"><h2>Conflicto de información: perfil de R₀</h2><span class="tag critica">Crítica</span></div><p>Perfil sintético de reclutamiento de equilibrio no explotado. En una aplicación real se fija sucesivamente ln(R₀) y se reestiman los demás parámetros libres para cada valor.</p>
+<div class="control"><label for="profileMode">Visualización</label><select id="profileMode"><option value="all">Total y fuentes de datos</option><option value="components">Solo fuentes de datos</option><option value="total">Solo total</option></select></div>
+<div class="chartbox"><div class="chart-title">Δ NLL respecto del mínimo de cada curva</div><canvas id="profileChart" class="chart" aria-label="Perfiles de verosimilitud de R0"></canvas><div class="hover"></div><div class="legend" id="profileLegend"></div></div>
+<div class="scroll"><table><thead><tr><th>Componente</th><th>ln(R₀) en mínimo</th><th>R₀ (millones de individuos)</th><th>Δ NLL en óptimo total</th></tr></thead><tbody id="profileTable"></tbody></table></div>
+<p class="muted">El total ilustrativo es la suma de los NLL de las tres fuentes antes de recentrar. Las curvas por fuente se recentran independientemente; no son perfiles ajustados solo a esa serie. El eje horizontal es ln(R₀ en millones de individuos).</p>
+<div class="finding"><strong>Hallazgo:</strong> mínimos de las funciones objetivo en valores distintos de R₀ sugieren tensiones entre las fuentes de datos o una especificación inadecuada del modelo. La curva total expresa un compromiso y no garantiza coherencia.</div><div class="action"><strong>Revisión:</strong> analizar ponderadores, perfiles de M y h, fijación de parámetros, sensibilidad a eliminar fuentes, modelos alternativos y consistencia con información biológica. Confirmar convergencia en cada punto del perfil.</div></section>
+<section class="section" id="acciones"><h2>Plan de revisión y criterio de cierre</h2><p>Prioridades propuestas para transformar los hallazgos en verificaciones reproducibles.</p><div class="scroll"><table><thead><tr><th>Prioridad</th><th>Actividad</th><th>Evidencia esperada para reevaluar</th></tr></thead><tbody>
+<tr><td><span class="tag critica">Inmediata</span></td><td>Diagnosticar retrospectiva y conflicto de R₀.</td><td>Perfiles convergentes, sensibilidades por fuente y retrospectivas comparables de SSB, F y R.</td></tr>
+<tr><td><span class="tag alta">Alta</span></td><td>Revisar estandarización, q, CV y representatividad de índices.</td><td>Menor estructura residual; justificación de cambios y propagación de incertidumbre.</td></tr>
+<tr><td><span class="tag alta">Alta</span></td><td>Revisar selectividad, crecimiento y composición de tallas.</td><td>Ajustes por flota/año y reducción del sesgo en tallas grandes sin deterioros no justificados.</td></tr>
+<tr><td><span class="tag alta">Alta</span></td><td>Comparar incertidumbre estructural y efectos en manejo.</td><td>Escenarios plausibles, estatus B/BMSY y F/FMSY, CBA con incertidumbre y supuestos transparentes.</td></tr>
+</tbody></table></div><div class="action"><strong>Dictamen ilustrativo:</strong> no recomendar como base única de asesoría hasta revisar las falencias y demostrar que la inferencia sobre el estado y las proyecciones es suficientemente robusta. La decisión final requiere resultados reales, incertidumbre, revisión experta y contexto de manejo.</div></section>
+<section class="section" id="metodo"><h2>Método, referencias y edición</h2><ul class="checklist"><li>RMSE log = raíz de la media de los cuadrados de ln(I obs.) − ln(I pred.). Los intervalos alrededor del observado son multiplicativos: I × exp(±1,96σ log); sirven como referencia visual y no son intervalos de predicción del modelo.</li><li>Rachas: número de tramos consecutivos del mismo signo; se ignoran ceros. Correlación lag 1: Pearson entre residuos consecutivos. Los límites ±1,96 son guías descriptivas, no pruebas formales.</li><li>Proporciones de talla normalizadas por año y fuente. La longitud media se calcula ponderando los puntos medios de clase.</li><li>ρ de Mohn (SSB) = promedio de (SSB truncada en su año terminal − SSB completa en ese mismo año) / SSB completa en ese año, para cinco truncamientos.</li><li>Δ NLL: diferencia respecto del mínimo de la curva; los valores graficados corresponden a funciones cuadráticas sintéticas, no a optimizaciones reales.</li></ul>
+<p><strong>Referencias metodológicas:</strong> Carvalho et al. (2021), <a href="https://repository.library.noaa.gov/view/noaa/32687" target="_blank" rel="noopener">A cookbook for using model diagnostics in integrated stock assessments</a>, Fisheries Research 240, 105959. NOAA (2009), <a href="https://repository.library.noaa.gov/view/noaa/3611" target="_blank" rel="noopener">Retrospective patterns</a> (NEFSC Ref. Doc. 09-01).</p>
+<p>El HTML funciona sin librerías externas ni servidor. Los datos de demostración están definidos en <code>crearDatos()</code> dentro del código fuente; también se pueden editar en JSON aquí y descargar con los resultados actualizados. El texto interpretativo, los niveles de criticidad y las recomendaciones son redaccionales: <strong>deben revisarse manualmente si cambia los datos</strong>.</p>
+<details><summary>Editar datos de ejemplo (JSON)</summary><p class="muted">Conserve los campos, tamaños de vectores, años y unidades. Se recalculan gráficos y métricas; no se modifican el dictamen ni las categorías cualitativas.</p><textarea id="editor" spellcheck="false" aria-label="Datos JSON editables"></textarea><div class="control"><button id="apply">Aplicar cambios</button><button id="reset">Restaurar ejemplo</button></div><p id="status" role="status"></p></details></section>
+<footer>SIMMa · Plantilla independiente para revisión de modelos poblacionales · Datos de demostración sin valor de asesoría.</footer>
+</main>
+<script>
+"use strict";
+// ===== DATOS EDITABLES: sustituya estas series por salidas de sus modelos =====
+const years=Array.from({length:16},(_,i)=>2010+i);
+const BLUE="#1878a5",RED="#bd443d",ORANGE="#c18a35",GREEN="#398777",GRAY="#98a6af";
+const fmt=(v,d=2)=>Number(v).toLocaleString("es-CL",{minimumFractionDigits:d,maximumFractionDigits:d});
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sum=a=>a.reduce((s,x)=>s+x,0);
+const rd=(v,d=3)=>Number(v.toFixed(d));
+const norm=a=>a.map(v=>v/sum(a));
+function crearDatos(){
+ const make=(name,pred,res,sigma)=>({name,pred,obs:pred.map((v,i)=>rd(v*Math.exp(res[i]*sigma))),sigma});
+ let indices=[
+ make("Campaña acústica",[92,94,96,95,94,91,87,83,79,74,70,67,64,62,60,59],[-2.3,-2.1,-1.5,-1.8,-1.1,-0.9,-0.5,-0.2,0.5,0.8,1.25,1.6,2.3,2.05,2.7,2.4],.20),
+ make("CPUE estandarizada",[110,112,115,113,111,106,101,96,91,88,86,84,82,80,79,78],[1.7,2.1,1.8,1.1,.7,.2,-.3,-.5,-.9,-1.4,-1.9,-2.2,-1.3,-2.4,-2.1,-1.8],.17)];
+ let bins=[20,24,28,32,36,40,44,48,52];
+ let lengths=[2021,2022,2023,2024,2025].map((year,i)=>({year,obs:norm([4+i,12+i,23,26-i,20,9,4,1.5,.5]),pred:norm([2,6,13+i,21,23-i,18,11,5,1])}));
+ let full=[510,500,485,475,455,430,405,380,350,325,305,282,269,256,245,232];
+ let peels=Array.from({length:5},(_,i)=>{let k=i+1,end=full.length-k;return {k,ssb:full.slice(0,end).map((v,j)=>rd(v*(1+(.20+.045*k)*Math.pow(j/(end-1),1.4)),1))}});
+ let grid=Array.from({length:41},(_,i)=>rd(3.8+i*.06,2));
+ let components=[{name:"Campaña acústica",nll:grid.map(x=>36*(x-4.35)**2+100)},{name:"CPUE",nll:grid.map(x=>24*(x-5.05)**2+130)},{name:"Composición de tallas",nll:grid.map(x=>44*(x-5.70)**2+180)}];
+ return {years:[...years],indices,bins,lengths,full,peels,grid,components};
+}
+let data=crearDatos();
+const $=s=>document.getElementById(s);
+function escape(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
+function rows(id,values){$(id).innerHTML=values.map(a=>"<tr>"+a.map((v,i)=>'<td'+(i?' class="num"':'')+'>'+escape(v)+'</td>').join("")+"</tr>").join("")}
+function corr(a,b){let ma=mean(a),mb=mean(b),x=a.map(v=>v-ma),y=b.map(v=>v-mb),d=Math.sqrt(sum(x.map(v=>v*v))*sum(y.map(v=>v*v)));return d?sum(x.map((v,i)=>v*y[i]))/d:NaN}
+function stats(s){let r=s.obs.map((v,i)=>Math.log(v/s.pred[i])/s.sigma);let x=data.years,mx=mean(x),mr=mean(r),slope=sum(x.map((v,i)=>(v-mx)*(r[i]-mr)))/sum(x.map(v=>(v-mx)**2));let signs=r.filter(v=>v!==0).map(Math.sign);return {r,rmse:Math.sqrt(mean(r.map(v=>(v*s.sigma)**2))),mr,slope,lag:corr(r.slice(0,-1),r.slice(1)),runs:signs.reduce((n,v,i)=>n+(i===0||v!==signs[i-1]),0),outside:r.filter(v=>Math.abs(v)>1.96).length}}
+function lengthStats(l){let p=l.pred.map(v=>v*100),o=l.obs.map(v=>v*100),tail=a=>sum(a.filter((_,i)=>data.bins[i]>=40)),avg=a=>sum(a.map((v,i)=>v*data.bins[i]))/100;return {o,p,ot:tail(o),pt:tail(p),om:avg(o),pm:avg(p)}}
+function retrospective(){return data.peels.map(p=>{let i=p.ssb.length-1,a=p.ssb[i],b=data.full[i];return {k:p.k,yr:data.years[i],a,b,d:(a-b)/b}})}
+const palette=[BLUE,ORANGE,GREEN,RED,"#8274ae","#708a9c"];
+function profiles(){let total=data.grid.map((_,i)=>sum(data.components.map(c=>c.nll[i])));return [...data.components.map((c,i)=>({...c,color:palette[i%palette.length]})),{name:"Total",nll:total,color:RED}].map(c=>{let min=Math.min(...c.nll),i=c.nll.indexOf(min);return {...c,delta:c.nll.map(v=>v-min),i}})}
+// ===== CHARTS: native Canvas, no external dependencies =====
+function chart(id,opt){
+ const canvas=$(id),ctx=canvas.getContext("2d"),box=canvas.parentElement,tip=box.querySelector(".hover");
+ let W=canvas.clientWidth,H=canvas.clientHeight,ratio=window.devicePixelRatio||1;if(W<10)return;
+ canvas.width=W*ratio;canvas.height=H*ratio;ctx.scale(ratio,ratio);
+ const m={l:58,r:18,t:15,b:44},pw=W-m.l-m.r,ph=H-m.t-m.b;
+ let xmin=opt.xmin??Math.min(...opt.series.flatMap(s=>s.x)),xmax=opt.xmax??Math.max(...opt.series.flatMap(s=>s.x));
+ let ymin=opt.ymin??Math.min(0,...opt.series.flatMap(s=>s.y)),ymax=opt.ymax??Math.max(...opt.series.flatMap(s=>s.y))*1.12;
+ if(ymax===ymin)ymax=ymin+1;if(xmax===xmin)xmax=xmin+1;
+ const X=x=>m.l+(x-xmin)/(xmax-xmin)*pw,Y=y=>m.t+(ymax-y)/(ymax-ymin)*ph;
+ ctx.font="11px system-ui";ctx.textBaseline="middle";ctx.fillStyle="#5b7180";ctx.textAlign="right";
+ for(let i=0;i<=5;i++){let v=ymin+(ymax-ymin)*i/5,yy=Y(v);ctx.strokeStyle="#e3eaf0";ctx.beginPath();ctx.moveTo(m.l,yy);ctx.lineTo(W-m.r,yy);ctx.stroke();ctx.fillText(fmt(v,opt.yd??0),m.l-8,yy)}
+ let ticks=opt.xticks??Array.from({length:6},(_,i)=>xmin+(xmax-xmin)*i/5);
+ ctx.textAlign="center";for(let t of ticks){ctx.fillStyle="#5b7180";ctx.fillText(opt.xformat?opt.xformat(t):String(t),X(t),H-m.b+15)}
+ ctx.fillText(opt.xlabel??"Año",m.l+pw/2,H-8);
+ if(opt.shade){ctx.fillStyle="#fbeeea";ctx.fillRect(X(opt.shade),m.t,X(xmax)-X(opt.shade),ph);ctx.fillStyle="#a85a51";ctx.textAlign="right";ctx.fillText("≥ 40 cm",W-m.r-5,m.t+12)}
+ for(let ref of opt.refs??[]){ctx.strokeStyle=ref===0?"#7c8992":"#a5b1b7";ctx.lineWidth=1;ctx.setLineDash(ref===0?[]:[5,4]);ctx.beginPath();ctx.moveTo(m.l,Y(ref));ctx.lineTo(W-m.r,Y(ref));ctx.stroke();ctx.setLineDash([])}
+ let points=[];
+ opt.series.forEach((s,si)=>{ctx.strokeStyle=s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.width??2;ctx.setLineDash(s.dash??[]);
+ if(s.err){ctx.globalAlpha=.45;s.x.forEach((v,i)=>{let xx=X(v),lo=Y(s.err[i][0]),hi=Y(s.err[i][1]);ctx.beginPath();ctx.moveTo(xx,lo);ctx.lineTo(xx,hi);ctx.moveTo(xx-3,lo);ctx.lineTo(xx+3,lo);ctx.moveTo(xx-3,hi);ctx.lineTo(xx+3,hi);ctx.stroke()});ctx.globalAlpha=1}
+ if(s.bar){let bw=pw/(xmax-xmin)*(opt.step??1)*.32;s.x.forEach((v,i)=>{let xx=X(v)+(si-.5)*bw,yy=Y(s.y[i]);ctx.fillRect(xx-bw/2,yy,bw,Y(0)-yy);points.push({x:xx,y:yy,rawX:v,rawY:s.y[i],label:s.name})})}
+ else{if(!s.onlyPoints){ctx.beginPath();s.x.forEach((v,i)=>i?ctx.lineTo(X(v),Y(s.y[i])):ctx.moveTo(X(v),Y(s.y[i])));ctx.stroke()}if(s.dots)s.x.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(v),Y(s.y[i]),3.4,0,2*Math.PI);ctx.fill()});s.x.forEach((v,i)=>points.push({x:X(v),y:Y(s.y[i]),rawX:v,rawY:s.y[i],label:s.name}))}ctx.setLineDash([])});
+ ctx.strokeStyle="#a9b8c1";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(m.l,m.t);ctx.lineTo(m.l,H-m.b);ctx.lineTo(W-m.r,H-m.b);ctx.stroke();
+ canvas.onpointermove=e=>{let r=canvas.getBoundingClientRect(),a=e.clientX-r.left,b=e.clientY-r.top;let p=points.reduce((best,v)=>!best||Math.hypot(v.x-a,v.y-b)<Math.hypot(best.x-a,best.y-b)?v:best,null);if(p&&Math.hypot(p.x-a,p.y-b)<40){tip.textContent=p.label+"\n"+(opt.xformat?opt.xformat(p.rawX):p.rawX)+": "+fmt(p.rawY,opt.tipd??2);tip.style.display="block";tip.style.left=Math.min(a+18,Math.max(8,box.clientWidth-165))+"px";tip.style.top=(b+33)+"px"}else tip.style.display="none"};
+ canvas.onpointerleave=()=>tip.style.display="none";
+}
+function legend(id,series){$(id).replaceChildren(...series.map(s=>{let span=document.createElement("span");span.style.setProperty("--c",s.color);span.textContent=s.name;return span}))}
+function buildSelect(id,items,get){let sel=$(id),old=sel.value;sel.replaceChildren(...items.map((a,i)=>new Option(get(a),i)));sel.value=old!==""&&Number(old)<items.length?old:"0"}
+function render(){
+ const ys=data.years,ticks=ys.filter((_,i)=>i%3===0||i===ys.length-1);
+ let s=data.indices[+$("idx").value||0],st=stats(s),err=s.obs.map(v=>[v*Math.exp(-1.96*s.sigma),v*Math.exp(1.96*s.sigma)]);
+ chart("indexChart",{xticks:ticks,ymin:0,ymax:Math.max(...err.map(x=>x[1]),...s.pred)*1.08,series:[{x:ys,y:s.obs,color:BLUE,name:"Observado",dots:true,err},{x:ys,y:s.pred,color:RED,name:"Predicho",width:2.5}]});
+ $("resTitle").textContent="Residuales estandarizados · "+s.name;
+ let trend=ys.map(x=>st.mr+st.slope*(x-mean(ys))),lim=Math.max(2.5,...st.r.map(Math.abs),...trend.map(Math.abs))*1.15;
+ chart("resChart",{xticks:ticks,ymin:-lim,ymax:lim,yd:1,refs:[-1.96,0,1.96],series:[{x:ys,y:st.r,color:BLUE,name:"Residuo",dots:true},{x:ys,y:trend,color:RED,name:"Tendencia",dash:[5,3]}]});
+ let l=lengthStats(data.lengths[+$("lengthYear").value||0]);let bins=data.bins,step=bins.length>1?bins[1]-bins[0]:4;
+ chart("lengthChart",{xticks:bins,xmin:bins[0]-step/2,xmax:bins.at(-1)+step/2,ymin:0,ymax:Math.max(...l.o,...l.p)*1.22,step,shade:data.bins.includes(40)?40-step/2:null,xlabel:"Longitud (cm, punto medio de clase)",series:[{name:"Observado",x:bins,y:l.o,color:BLUE,bar:true},{name:"Predicho",x:bins,y:l.p,color:RED,bar:true}]});
+ let ss=[{name:"Completo "+ys.at(-1),x:ys,y:data.full,color:"#17364b",width:3,dots:true},...data.peels.map((p,i)=>({name:"Peel "+p.k+" · "+ys[p.ssb.length-1],x:ys.slice(0,p.ssb.length),y:p.ssb,color:palette[i%palette.length],dots:false}))];
+ chart("retroChart",{xticks:ticks,series:ss,ymin:0});legend("retroLegend",ss);
+ let pr=profiles(),mode=$("profileMode").value,show=mode==="total"?pr.slice(-1):mode==="components"?pr.slice(0,-1):pr;
+ let ps=show.map(c=>({name:c.name,color:c.color,x:data.grid,y:c.delta,width:c.name==="Total"?3:2,dash:c.name==="Total"?[]:[5,3]}));
+ chart("profileChart",{xlabel:"ln(R₀ en millones de individuos)",xticks:data.grid.filter((_,i)=>i%10===0),xformat:x=>fmt(x,1),ymin:0,series:ps});legend("profileLegend",ps);
+}
+function refresh(){
+ buildSelect("idx",data.indices,s=>s.name);buildSelect("lengthYear",data.lengths,l=>l.year);
+ rows("indexTable",data.indices.map(s=>{let t=stats(s);return [s.name,fmt(s.sigma),fmt(t.rmse,3),fmt(t.mr),t.outside+" / "+t.r.length]}));
+ rows("resTable",data.indices.map(s=>{let t=stats(s);return [s.name,fmt(t.slope,3),fmt(t.lag),t.runs,t.r.length]}));
+ let ls=data.lengths.map(l=>({year:l.year,...lengthStats(l)}));
+ rows("lengthTable",ls.map(l=>[l.year,fmt(l.om,1),fmt(l.pm,1),fmt(l.ot,1),fmt(l.pt,1),fmt(l.pt-l.ot,1)]));
+ let re=retrospective(),rho=mean(re.map(x=>x.d)),tail=mean(ls.map(l=>l.pt-l.ot));
+ rows("retroTable",[...re.map(x=>["Peel "+x.k,x.yr,fmt(x.a,1),fmt(x.b,1),fmt(100*x.d,1)+"%"]),["ρ de Mohn","—","—","—",fmt(rho,3)]]);
+ $("rhoCard").textContent=fmt(rho,3);$("rhoText").textContent=fmt(rho,3);$("tailCard").textContent=(tail>=0?"+":"")+fmt(tail,1)+" pp";
+ let p=profiles(),i=p.at(-1).i;
+ rows("profileTable",p.map(c=>[c.name,fmt(data.grid[c.i],2),fmt(Math.exp(data.grid[c.i]),1),fmt(c.delta[i],2)]));
+ let vals=[
+ ["<a href='#indices'>Índices de abundancia</a>", "RMSE log: "+data.indices.map(s=>fmt(stats(s).rmse,3)).join(" / "), "Trayectoria de abundancia", "Alta"],
+ ["<a href='#residuales'>Residuales</a>", "Pendientes: "+data.indices.map(s=>fmt(stats(s).slope,3)).join(" / ")+" res./año", "Supuestos de error y dinámica", "Alta"],
+ ["<a href='#tallas'>Composiciones de tallas</a>",fmt(tail,1)+" pp de sesgo en ≥ 40 cm","Selectividad y estructura de edades","Alta"],
+ ["<a href='#retro'>Retrospectiva</a>","ρ SSB = "+fmt(rho,3),"Sesgo temporal y asesoría","Crítica"],
+ ["<a href='#perfil'>Perfil R₀</a>","Mínimos por fuente: "+p.slice(0,-1).map(c=>fmt(data.grid[c.i],2)).join(" / "),"Escala poblacional","Crítica"]];
+ $("matrix").innerHTML=vals.map(v=>'<tr><td>'+v[0]+'</td><td>'+escape(v[1])+'</td><td>'+escape(v[2])+'</td><td><span class="tag '+(v[3]==="Crítica"?"critica":"alta")+'">'+v[3]+'</span></td></tr>').join("");
+ $("editor").value=JSON.stringify(data,null,2);render();
+}
+function validate(d){
+ const arr=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
+ const increasing=a=>a.every((v,i)=>i===0||v>a[i-1]);
+ const n=d.years?.length,b=d.bins?.length,g=d.grid?.length;
+ if(n!==16||!arr(d.years,n)||!increasing(d.years)||!arr(d.full,n)||d.full.some(x=>x<=0))throw Error("Se requieren 16 años crecientes y SSB positivas.");
+ if(!Array.isArray(d.indices)||d.indices.length!==2||!d.indices.every(s=>typeof s.name==="string"&&Number.isFinite(s.sigma)&&s.sigma>0&&arr(s.obs,n)&&arr(s.pred,n)&&[...s.obs,...s.pred].every(v=>v>0)))throw Error("Se requieren dos índices positivos y σ > 0.");
+ if(!arr(d.bins,b)||b!==9||!increasing(d.bins)||!d.bins.includes(40)||!Array.isArray(d.lengths)||d.lengths.length!==5||!d.lengths.every(l=>Number.isFinite(l.year)&&arr(l.obs,b)&&arr(l.pred,b)&&[l.obs,l.pred].every(a=>a.every(v=>v>=0)&&Math.abs(sum(a)-1)<.0001)))throw Error("Se requieren cinco años de composiciones, nueve tallas (incluida 40) y proporciones que sumen 1.");
+ if(!Array.isArray(d.peels)||d.peels.length!==5||!d.peels.every((p,i)=>p.k===i+1&&arr(p.ssb,n-p.k)&&p.ssb.every(v=>v>0)))throw Error("Se requieren cinco truncamientos positivos, con 1 a 5 años menos.");
+ if(g!==41||!arr(d.grid,g)||!increasing(d.grid)||!Array.isArray(d.components)||d.components.length!==3||!d.components.every(c=>typeof c.name==="string"&&arr(c.nll,g)))throw Error("Se requieren 41 puntos crecientes de perfil y tres componentes.");
+}
+$("idx").addEventListener("change",render);$("lengthYear").addEventListener("change",render);$("profileMode").addEventListener("change",render);
+$("apply").onclick=()=>{try{let d=JSON.parse($("editor").value);validate(d);data=d;refresh();$("status").textContent="Datos actualizados. Revise manualmente las interpretaciones y criticidad."}catch(e){$("status").textContent="No se aplicaron los datos: "+e.message}};
+$("reset").onclick=()=>{data=crearDatos();refresh();$("status").textContent="Ejemplo original restaurado."};
+$("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="datos_criticidad_stock.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+let timer;window.addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(render,100)});window.addEventListener("beforeprint",render);window.addEventListener("afterprint",render);
+refresh();$("lengthYear").selectedIndex=data.lengths.length-1;render();
+</script>
+</body></html>
