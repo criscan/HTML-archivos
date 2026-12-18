@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Evaluación de Stock Pesquero</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #eef2f6;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 35px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+    header {
+      border-bottom: 3px solid #0284c7;
+      padding-bottom: 18px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    header h1 {
+      margin: 0;
+      color: #0369a1;
+      font-size: 24px;
+    }
+    header p {
+      margin: 5px 0 0;
+      color: #475569;
+      font-size: 14px;
+    }
+    .meta {
+      text-align: right;
+      font-size: 13px;
+      color: #475569;
+      background: #f8fafc;
+      padding: 10px 15px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border-left: 5px solid #0284c7;
+      padding: 16px;
+      border-radius: 6px;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .kpi-card.warning { border-left-color: #eab308; }
+    .kpi-card.danger { border-left-color: #dc2626; }
+    .kpi-card.success { border-left-color: #16a34a; }
+    .kpi-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .chart-box h3 {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      color: #0f172a;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    .full-width {
+      grid-column: 1 / -1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background-color: #0369a1;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:hover { background-color: #f8fafc; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef9c3; color: #854d0e; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .recommendations {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      padding: 18px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; padding: 10px; }
+    }
+    @media (max-width: 600px) {
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>Evaluación de Stock Pesquero y Estatus Biológico</h1>
+      <p><strong>Recurso:</strong> Merluza común (<em>Merluccius gayi gayi</em>) &bull; <strong>Unidad de Pesquería:</strong> Zona Centro-Sur</p>
+    </div>
+    <div class="meta">
+      <strong>Año de Evaluación:</strong> 2026<br>
+      <strong>Modelo:</strong> Estadístico Edad-Estructurado<br>
+      <strong>Puntos Biológicos de Referencia:</strong> PBR<sub>RMS</sub>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card warning">
+      <div class="kpi-title">Biomasa Desovante (BD<sub>2026</sub>)</div>
+      <div class="kpi-value">142.500 t</div>
+      <div class="kpi-sub">BD / BD<sub>RMS</sub> = <strong>0,79</strong> (Bajo objetivo)</div>
+    </div>
+    <div class="kpi-card danger">
+      <div class="kpi-title">Mortalidad por Pesca (F<sub>2026</sub>)</div>
+      <div class="kpi-value">0,42 año<sup>-1</sup></div>
+      <div class="kpi-sub">F / F<sub>RMS</sub> = <strong>1,24</strong> (Sobrepesca)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Desembarque Estimado</div>
+      <div class="kpi-value">31.800 t</div>
+      <div class="kpi-sub">Cuota Global Anual: 32.000 t</div>
+    </div>
+    <div class="kpi-card success">
+      <div class="kpi-title">Reclutamiento (Edad 1)</div>
+      <div class="kpi-value">410 mill.</div>
+      <div class="kpi-sub">+12% respecto al promedio histórico</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-box full-width">
+      <h3>Serie Histórica de Biomasa Total, Biomasa Desovante (BD) y Puntos Biológicos de Referencia (2015–2026)</h3>
+      <canvas id="biomassChart" height="95"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Diagrama de Kobe (Trayectoria F/F<sub>RMS</sub> vs BD/BD<sub>RMS</sub>)</h3>
+      <canvas id="kobeChart" height="220"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Estructura de Tallas en las Capturas (Frecuencia %)</h3>
+      <canvas id="lengthChart" height="220"></canvas>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Indicador / Parámetro</th>
+        <th>Valor Estimado (2026)</th>
+        <th>Referencia (RMS)</th>
+        <th>Razón</th>
+        <th>Estatus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Biomasa Desovante (BD)</td>
+        <td>142.500 t</td>
+        <td>180.000 t (BD<sub>RMS</sub>)</td>
+        <td>0,79</td>
+        <td><span class="badge badge-warn">Sobreexplotado</span></td>
+      </tr>
+      <tr>
+        <td>Biomasa Límite (BD<sub>LIM</sub>)</td>
+        <td>142.500 t</td>
+        <td>90.000 t (0,5 BD<sub>RMS</sub>)</td>
+        <td>1,58</td>
+        <td><span class="badge badge-ok">Sobre Límite Crítico</span></td>
+      </tr>
+      <tr>
+        <td>Mortalidad por Pesca (F)</td>
+        <td>0,42 año<sup>-1</sup></td>
+        <td>0,34 año<sup>-1</sup> (F<sub>RMS</sub>)</td>
+        <td>1,24</td>
+        <td><span class="badge badge-danger">Sobrepesca Activa</span></td>
+      </tr>
+      <tr>
+        <td>Talla Media de Captura (L<sub>m</sub>)</td>
+        <td>38,4 cm</td>
+        <td>37,0 cm (Talla madurez)</td>
+        <td>1,04</td>
+        <td><span class="badge badge-ok">Óptimo</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="recommendations">
+    <strong>Dictamen Técnico y Recomendaciones de Manejo:</strong>
+    <ul style="margin: 8px 0 0; padding-left: 20px;">
+      <li><strong>Estatus del Stock:</strong> El recurso se encuentra en estado de <em>sobreexplotación con sobrepesca</em> (cuadrante superior izquierdo del Diagrama de Kobe), aunque alejado del punto límite de agotamiento (BD<sub>LIM</sub>).</li>
+      <li><strong>Regla de Control de Captura (HCR):</strong> Se recomienda reducir la tasa de explotación hacia <strong>F<sub>RMS</sub> (0,34 año<sup>-1</sup>)</strong> para permitir la recuperación de la biomasa desovante hacia el objetivo de 180.000 t en un horizonte de 3 años.</li>
+      <li><strong>Protección del Reclutamiento:</strong> Mantener veda reproductiva y selectividad de redes para proteger la cohorte 2025–2026, que muestra signos positivos de abundancia.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 1. Gráfico de Serie Histórica de Biomasa
+    const ctxBiomass = document.getElementById('biomassChart').getContext('2d');
+    new Chart(ctxBiomass, {
+      type: 'line',
+      data: {
+        labels: ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+        datasets: [
+          {
+            label: 'Biomasa Total (t)',
+            data: [310000, 295000, 280000, 265000, 250000, 240000, 245000, 238000, 230000, 235000, 248000, 260000],
+            borderColor: '#0284c7',
+            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+            fill: true,
+            tension: 0.3
+          },
+          {
+            label: 'Biomasa Desovante - BD (t)',
+            data: [175000, 162000, 150000, 148000, 140000, 135000, 144000, 140000, 133000, 131000, 138000, 142500],
+            borderColor: '#0f172a',
+            borderWidth: 2.5,
+            tension: 0.3
+          },
+          {
+            label: 'BD Objetivo (BD_RMS = 180.000 t)',
+            data: [180000, 180000, 180000, 180000, 180000, 180000, 180000, 180000, 180000, 180000, 180000, 180000],
+            borderColor: '#16a34a',
+            borderDash: [6, 6],
+            pointRadius: 0,
+            borderWidth: 2
+          },
+          {
+            label: 'BD Límite (BD_LIM = 90.000 t)',
+            data: [90000, 90000, 90000, 90000, 90000, 90000, 90000, 90000, 90000, 90000, 90000, 90000],
+            borderColor: '#dc2626',
+            borderDash: [6, 6],
+            pointRadius: 0,
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Toneladas (t)' }
+          }
+        }
+      }
+    });
+
+    // 2. Gráfico Diagrama de Kobe
+    const kobeBackgroundPlugin = {
+      id: 'kobeBackground',
+      beforeDraw: function (chart) {
+        const ctx = chart.ctx;
+        const chartArea = chart.chartArea;
+        const x = chart.scales.x;
+        const y = chart.scales.y;
+        const xOne = x.getPixelForValue(1.0);
+        const yOne = y.getPixelForValue(1.0);
+
+        ctx.save();
+        // Superior Izquierdo: Rojo
+        ctx.fillStyle = 'rgba(254, 202, 202, 0.55)';
+        ctx.fillRect(chartArea.left, chartArea.top, xOne - chartArea.left, yOne - chartArea.top);
+
+        // Superior Derecho: Amarillo
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.55)';
+        ctx.fillRect(xOne, chartArea.top, chartArea.right - xOne, yOne - chartArea.top);
+
+        // Inferior Izquierdo: Naranja
+        ctx.fillStyle = 'rgba(254, 215, 170, 0.55)';
+        ctx.fillRect(chartArea.left, yOne, xOne - chartArea.left, chartArea.bottom - yOne);
+
+        // Inferior Derecho: Verde
+        ctx.fillStyle = 'rgba(187, 247, 208, 0.55)';
+        ctx.fillRect(xOne, yOne, chartArea.right - xOne, chartArea.bottom - yOne);
+        ctx.restore();
+      }
+    };
+
+    const ctxKobe = document.getElementById('kobeChart').getContext('2d');
+    new Chart(ctxKobe, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'Trayectoria Histórica (2018–2025)',
+            data: [
+              { x: 0.82, y: 1.35 },
+              { x: 0.78, y: 1.40 },
+              { x: 0.75, y: 1.32 },
+              { x: 0.80, y: 1.25 },
+              { x: 0.78, y: 1.28 },
+              { x: 0.74, y: 1.30 },
+              { x: 0.73, y: 1.27 },
+              { x: 0.77, y: 1.25 }
+            ],
+            showLine: true,
+            borderColor: '#475569',
+            backgroundColor: '#475569',
+            borderWidth: 1.5,
+            pointRadius: 4
+          },
+          {
+            label: 'Estatus Actual (2026)',
+            data: [{ x: 0.79, y: 1.24 }],
+            backgroundColor: '#dc2626',
+            borderColor: '#ffffff',
+            borderWidth: 2,
+            pointRadius: 8
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function (ctx) {
+                return 'BD/BD_RMS: ' + ctx.raw.x + ' | F/F_RMS: ' + ctx.raw.y;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 2.0,
+            title: { display: true, text: 'BD / BD_RMS' }
+          },
+          y: {
+            min: 0,
+            max: 2.0,
+            title: { display: true, text: 'F / F_RMS' }
+          }
+        }
+      },
+      plugins: [kobeBackgroundPlugin]
+    });
+
+    // 3. Gráfico de Estructura de Tallas
+    const ctxLength = document.getElementById('lengthChart').getContext('2d');
+    new Chart(ctxLength, {
+      type: 'bar',
+      data: {
+        labels: ['20-24', '25-29', '30-34', '35-39', '40-44', '45-49', '50-54', '55+'],
+        datasets: [
+          {
+            label: 'Captura Comercial 2026 (%)',
+            data: [2.1, 8.5, 21.0, 32.4, 20.5, 10.2, 3.8, 1.5],
+            backgroundColor: '#0284c7',
+            borderRadius: 4
+          },
+          {
+            label: 'Crucero Evaluación (%)',
+            data: [6.4, 14.2, 24.5, 26.8, 15.1, 8.0, 3.5, 1.5],
+            backgroundColor: '#94a3b8',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: { title: { display: true, text: 'Rango de Longitud Total (cm)' } },
+          y: { beginAtZero: true, title: { display: true, text: 'Frecuencia (%)' } }
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
